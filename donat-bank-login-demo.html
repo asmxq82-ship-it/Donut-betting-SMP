@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Donat Bank | تسجيل الدخول</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#141c30;--line:#293550;--muted:#9aa8c2;--accent:#7c9cff;--good:#58d6a2}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Tahoma,Arial,sans-serif;background:radial-gradient(circle at 15% 10%,#1c2a4b 0,transparent 34%),var(--bg);color:#f4f7ff;display:grid;place-items:center;padding:22px}
+.wrap{width:min(100%,430px)}.brand{text-align:center;margin-bottom:22px}.logo{width:62px;height:62px;border-radius:19px;background:linear-gradient(135deg,#89a7ff,#536fe0);display:grid;place-items:center;margin:0 auto 12px;font-size:28px;font-weight:bold;color:#fff;box-shadow:0 12px 35px #536fe044}.brand h1{font-size:25px;margin:0 0 7px}.brand p{color:var(--muted);margin:0;font-size:13px}
+.card{background:#141c30ee;border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 24px 70px #0006}.tabs{display:flex;background:#0d1426;padding:5px;border-radius:12px;margin-bottom:22px}.tabs button{flex:1;border:0;background:transparent;color:var(--muted);padding:11px;border-radius:9px;font-weight:bold;cursor:pointer}.tabs button.active{background:#273657;color:#fff}
+h2{font-size:20px;margin:0 0 7px}.hint{font-size:13px;color:var(--muted);margin:0 0 20px;line-height:1.7}
+label{display:block;font-size:13px;margin:15px 0 8px;color:#dce5fa}input{width:100%;border:1px solid #33415f;background:#0c1426;color:#fff;border-radius:11px;padding:13px 14px;font-size:15px;outline:none}input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #7c9cff20}.emailbox{display:flex;direction:ltr;align-items:center;background:#0c1426;border:1px solid #33415f;border-radius:11px;overflow:hidden}.emailbox:focus-within{border-color:var(--accent)}.emailbox input{border:0;box-shadow:none;border-radius:0;min-width:0}.suffix{white-space:nowrap;padding:0 12px;color:#9fb4ff;font-size:13px;border-left:1px solid #33415f}
+button.primary{width:100%;border:0;border-radius:11px;background:linear-gradient(100deg,#7897ff,#5978e8);color:#fff;font-size:15px;font-weight:bold;padding:14px;margin-top:22px;cursor:pointer}button:disabled{opacity:.6;cursor:wait}.message{display:none;margin-top:15px;padding:11px 12px;border-radius:10px;font-size:13px;line-height:1.6}.message.show{display:block}.message.error{background:#49222b;color:#ffbdc7}.message.ok{background:#153d35;color:#aaf3d8}.note{font-size:11px;color:#7f8da8;line-height:1.7;text-align:center;margin:17px 4px 0}.hidden{display:none!important}.welcome{text-align:center}.welcome .avatar{width:58px;height:58px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:#25375e;font-size:24px}.welcome p{color:var(--muted);line-height:1.8}.secondary{background:#202d49;border:1px solid #3a4c70;color:#fff;border-radius:10px;padding:11px 15px;cursor:pointer;margin-top:12px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="brand"><div class="logo">D</div><h1>Donat Bank</h1><p>حسابك ورصيدك بمكان واحد</p></header>
+  <section class="card" id="authCard">
+    <div class="tabs">
+      <button id="loginTab" class="active" type="button">تسجيل الدخول</button>
+      <button id="signupTab" type="button">إنشاء حساب</button>
+    </div>
+    <form id="authForm">
+      <div id="signupIntro" class="hidden"><h2>إنشاء حساب جديد</h2><p class="hint">اختار اسم مستخدم وبريد خاص بالموقع.</p></div>
+      <div id="loginIntro"><h2>أهلاً بعودتك</h2><p class="hint">سجّل دخولك للمتابعة إلى حسابك.</p></div>
+      <div id="usernameField" class="hidden">
+        <label for="username">اسم المستخدم</label>
+        <input id="username" maxlength="20" autocomplete="username" placeholder="مثلاً Hussain">
+      </div>
+      <label for="emailName">البريد الخاص بالموقع</label>
+      <div class="emailbox">
+        <input id="emailName" maxlength="10" autocomplete="username" dir="ltr" placeholder="hussain" required>
+        <span class="suffix">@donat.smb</span>
+      </div>
+      <label for="password">كلمة المرور</label>
+      <input id="password" type="password" minlength="8" autocomplete="current-password" placeholder="8 أحرف أو أكثر" required>
+      <div id="confirmField" class="hidden">
+        <label for="confirmPassword">تأكيد كلمة المرور</label>
+        <input id="confirmPassword" type="password" minlength="8" autocomplete="new-password" placeholder="أعد كتابة كلمة المرور">
+      </div>
+      <button class="primary" id="submitBtn" type="submit">تسجيل الدخول</button>
+      <div id="message" class="message" role="status"></div>
+    </form>
+  </section>
+  <section class="card welcome hidden" id="welcomeCard">
+    <div class="avatar">✓</div><h2>تم تسجيل الدخول</h2>
+    <p id="welcomeText"></p>
+    <p>هذه صفحة البداية التجريبية. سنضيف لوحة الرصيد والتحويلات لاحقاً.</p>
+    <button class="secondary" id="logoutBtn" type="button">تسجيل الخروج</button>
+  </section>
+  <p class="note">نسخة تجريبية أولية: الحسابات محفوظة على هذا المتصفح والجهاز فقط. لا تستخدمها لأموال أو أرصدة حقيقية.</p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const USERS_KEY = "donatbank_demo_users_v1";
+const SESSION_KEY = "donatbank_demo_session_v1";
+let mode = "login";
+
+function getUsers(){ try{return JSON.parse(localStorage.getItem(USERS_KEY)||"{}")}catch{return {}} }
+function setMessage(text,type="error"){const m=$("message");m.textContent=text;m.className="message show "+type}
+function clearMessage(){$("message").className="message"}
+function showMode(next){
+  mode=next; clearMessage();
+  $("loginTab").classList.toggle("active",mode==="login");
+  $("signupTab").classList.toggle("active",mode==="signup");
+  $("signupIntro").classList.toggle("hidden",mode!=="signup");
+  $("loginIntro").classList.toggle("hidden",mode!=="login");
+  $("usernameField").classList.toggle("hidden",mode!=="signup");
+  $("confirmField").classList.toggle("hidden",mode!=="signup");
+  $("submitBtn").textContent=mode==="signup"?"إنشاء الحساب":"تسجيل الدخول";
+  $("password").autocomplete=mode==="signup"?"new-password":"current-password";
+}
+function validLocalName(v){return /^[a-zA-Z0-9._-]{1,10}$/.test(v)}
+async function hashPassword(password){
+  const data=new TextEncoder().encode(password);
+  const digest=await crypto.subtle.digest("SHA-256",data);
+  return Array.from(new Uint8Array(digest)).map(b=>b.toString(16).padStart(2,"0")).join("");
+}
+function showWelcome(user){
+  $("authCard").classList.add("hidden");$("welcomeCard").classList.remove("hidden");
+  $("welcomeText").textContent=`مرحباً ${user.username} — ${user.email}@donat.smb`;
+}
+function showAuth(){
+  $("welcomeCard").classList.add("hidden");$("authCard").classList.remove("hidden");
+}
+$("loginTab").addEventListener("click",()=>showMode("login"));
+$("signupTab").addEventListener("click",()=>showMode("signup"));
+$("authForm").addEventListener("submit",async e=>{
+  e.preventDefault();clearMessage();
+  const email=$("emailName").value.trim().toLowerCase();
+  const password=$("password").value;
+  const users=getUsers();
+  if(!validLocalName(email)){setMessage("اكتب من 1 إلى 10 أحرف إنجليزية أو أرقام، بدون مسافات.");return}
+  if(password.length<8){setMessage("كلمة المرور لازم تكون 8 أحرف على الأقل.");return}
+  const btn=$("submitBtn");btn.disabled=true;
+  try{
+    if(mode==="signup"){
+      const username=$("username").value.trim();
+      if(username.length<2){setMessage("اكتب اسم مستخدم من حرفين على الأقل.");return}
+      if(password!==$("confirmPassword").value){setMessage("كلمتا المرور غير متطابقتين.");return}
+      if(users[email]){setMessage("هذا البريد مستخدم من قبل على هذا الجهاز.");return}
+      users[email]={username,email,passwordHash:await hashPassword(password),createdAt:new Date().toISOString()};
+      localStorage.setItem(USERS_KEY,JSON.stringify(users));
+      localStorage.setItem(SESSION_KEY,email);
+      showWelcome(users[email]);
+    }else{
+      const user=users[email];
+      if(!user || user.passwordHash!==await hashPassword(password)){setMessage("البريد أو كلمة المرور غير صحيحة.");return}
+      localStorage.setItem(SESSION_KEY,email);
+      showWelcome(user);
+    }
+  }catch(err){setMessage("تعذر حفظ الحساب. تأكد أن المتصفح يسمح بالتخزين.");}
+  finally{btn.disabled=false}
+});
+$("logoutBtn").addEventListener("click",()=>{localStorage.removeItem(SESSION_KEY);showAuth();showMode("login");$("password").value="";});
+(function restoreSession(){
+  const email=localStorage.getItem(SESSION_KEY),user=email&&getUsers()[email];
+  if(user)showWelcome(user);else{localStorage.removeItem(SESSION_KEY);showMode("login")}
+})();
+</script>
+</body>
+</html>
