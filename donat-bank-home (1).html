@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Donat Bank | الرئيسية</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#080d19;color:#f4f7ff;font-family:Tahoma,Arial,sans-serif}.top{height:76px;border-bottom:1px solid #253450;background:#10192a;display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100% - 1050px)/2))}.brand{font-weight:bold;letter-spacing:.5px}.brand span{color:#91aaff}.user{font-size:12px;color:#aebbd2;background:#1a2943;padding:10px 13px;border-radius:20px}.main{max-width:1050px;margin:54px auto;padding:0 22px}.welcome{font-size:28px;margin:0 0 9px}.desc{color:#93a2bc;font-size:14px;margin:0 0 30px}.hero{border:1px solid #2c3e60;border-radius:22px;padding:28px;background:linear-gradient(115deg,#1a2a49,#111b2e 70%);min-height:180px;display:flex;flex-direction:column;justify-content:center}.tag{font-size:11px;color:#a9bcff;letter-spacing:1px;font-weight:bold}.hero h2{font-size:23px;margin:13px 0 7px}.hero p{color:#aab8d0;font-size:13px;margin:0;line-height:1.8}.section{font-size:17px;margin:34px 0 15px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.tile{border:1px solid #293957;background:#111a2b;border-radius:17px;padding:20px;min-height:125px}.tile .ico{font-size:21px}.tile h3{font-size:15px;margin:13px 0 6px}.tile p{font-size:12px;color:#91a0ba;margin:0;line-height:1.7}.foot{margin:40px 0 20px;color:#667792;font-size:11px;text-align:center}@media(max-width:650px){.grid{grid-template-columns:1fr}.main{margin-top:35px}.welcome{font-size:24px}}
+</style></head><body>
+<header class="top"><div class="brand"><span>◆</span> DONAT BANK</div><div class="user" id="player">الحساب</div></header>
+<main class="main"><h1 class="welcome" id="hello">أهلاً بك</h1><p class="desc">تم تسجيل دخولك بنجاح إلى Donat Bank.</p>
+<section class="hero"><div class="tag">WELCOME TO DONAT BANK</div><h2>مرحباً بك في حسابك</h2><p>هذه صفحتك الرئيسية. سنضيف هنا رصيدك وطلبات التحويل والألعاب في الخطوات القادمة.</p></section>
+<h2 class="section">الخدمات</h2><div class="grid">
+<article class="tile"><div class="ico">◈</div><h3>رصيدي</h3><p>سيظهر رصيدك هنا بعد تجهيز نظام الحسابات.</p></article>
+<article class="tile"><div class="ico">⇄</div><h3>التحويلات</h3><p>متابعة الإيداعات والسحوبات لاحقاً.</p></article>
+<article class="tile"><div class="ico">♧</div><h3>الألعاب</h3><p>قسم الألعاب سيُضاف في ملف مستقل بالمرحلة القادمة.</p></article>
+</div><p class="foot">DONAT BANK · صفحة الحساب الرئيسية</p></main>
+<script>
+const KEY="donatbank_single_account_v3",SESSION="donatbank_logged_in_v3";
+let a=null;try{a=JSON.parse(localStorage.getItem(KEY)||"null")}catch{}
+if(!a||localStorage.getItem(SESSION)!=="yes")location.replace("index.html");
+else{document.getElementById("hello").textContent="أهلاً، "+a.gameName;document.getElementById("player").textContent=a.gameName}
+</script></body></html>
